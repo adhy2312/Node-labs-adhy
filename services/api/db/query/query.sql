@@ -89,3 +89,7 @@ SET
     unit_price = $4,
     updated_at = CURRENT_TIMESTAMP
 WHERE id = $1;
+
+-- name: ListRepositories :many
+SELECT * FROM repositories
+ORDER BY created_at DESC;

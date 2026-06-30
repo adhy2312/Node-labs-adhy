@@ -39,6 +39,11 @@ func SetupRoutes(queries *db.Queries, bus events.EventBus) *chi.Mux {
 		// Copilot routes
 		copilotHandler := &CopilotHandler{Queries: queries, Bus: bus}
 		r.Post("/copilot/ask", copilotHandler.AskCopilot)
+
+		// Repository routes
+		repoHandler := &RepoHandler{Queries: queries, Bus: bus}
+		r.Post("/repositories", repoHandler.CreateRepository)
+		r.Get("/repositories", repoHandler.ListRepositories)
 	})
 
 	return r

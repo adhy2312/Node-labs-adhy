@@ -367,3 +367,38 @@ func (q *Queries) UpdateComponentSupplyChain(ctx context.Context, arg UpdateComp
 	)
 	return err
 }
+
+const listRepositories = `-- name: ListRepositories :many
+SELECT id, owner_id, organization_id, name, description, is_private, created_at, updated_at FROM repositories
+ORDER BY created_at DESC
+`
+
+func (q *Queries) ListRepositories(ctx context.Context) ([]Repository, error) {
+	rows, err := q.db.Query(ctx, listRepositories)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []Repository
+	for rows.Next() {
+		var i Repository
+		if err := rows.Scan(
+			&i.ID,
+			&i.OwnerID,
+			&i.OrganizationID,
+			&i.Name,
+			&i.Description,
+			&i.IsPrivate,
+			&i.CreatedAt,
+			&i.UpdatedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+

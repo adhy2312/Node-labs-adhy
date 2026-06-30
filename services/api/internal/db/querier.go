@@ -27,6 +27,7 @@ type Querier interface {
 	GetUser(ctx context.Context, id pgtype.UUID) (User, error)
 	GetUserByUsername(ctx context.Context, username string) (User, error)
 	UpdateComponentSupplyChain(ctx context.Context, arg UpdateComponentSupplyChainParams) error
+	ListRepositories(ctx context.Context) ([]Repository, error)
 }
 
 var _ Querier = (*Queries)(nil)
