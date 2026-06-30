@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "skills": {
+    "electronics-sourcing": {
+      "source": "andrewyng/context-hub",
+      "sourceType": "github",
+      "skillPath": "content/sourceparts/skills/electronics-sourcing/SKILL.md",
+      "computedHash": "b0092087b8eec6be0639ecbb279fed276cfe150632a6055652832e215c9b03a2"
+    },
+    "kicad-cli": {
+      "source": "o2scale/electronics-agent-kit",
+      "sourceType": "github",
+      "skillPath": ".agent/skills/kicad-cli/SKILL.md",
+      "computedHash": "b3a585609cca47d5cb94c4f110a4e324a67aeb1a3099725227959ff86433fadc"
+    },
+    "platformio": {
+      "source": "o2scale/electronics-agent-kit",
+      "sourceType": "github",
+      "skillPath": ".agent/skills/platformio/SKILL.md",
+      "computedHash": "50260816e43106d08ae8ccdcda7eaf685e55c040203a9bd3413d54287a399809"
+    }
+  }
+}
