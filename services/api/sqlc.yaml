@@ -1,7 +1,7 @@
 version: "2"
 sql:
-  - schema: "query/schema.sql"
-    queries: "query/query.sql"
+  - schema: "db/query/schema.sql"
+    queries: "db/query/query.sql"
     engine: "postgresql"
     gen:
       go:

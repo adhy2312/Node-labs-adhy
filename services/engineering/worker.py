@@ -114,3 +114,70 @@ def enrich_bom_task(circuit_id: str) -> dict:
             "status": "error",
             "message": str(e)
         }
+
+@celery_app.task(name="run_cicd_pipeline")
+def run_cicd_pipeline(repository_id: str) -> dict:
+    """
+    Agentic CI/CD task that runs engineering rules and blocks if obsolete components exist.
+    If an obsolete part is found, it automatically opens an issue (PR) with a suggested replacement.
+    """
+    import psycopg2
+    db_url = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/nodelab?sslmode=disable")
+    
+    try:
+        conn = psycopg2.connect(db_url)
+        cur = conn.cursor()
+        
+        # Check for obsolete components in this repository
+        cur.execute("""
+            SELECT id, part_number, manufacturer
+            FROM components
+            WHERE repository_id = %s AND lifecycle_status = 'OBSOLETE'
+        """, (repository_id,))
+        
+        obsolete_parts = cur.fetchall()
+        
+        if obsolete_parts:
+            # Generate an automated PR/Issue blocking the deployment
+            for part_id, part_number, manufacturer in obsolete_parts:
+                issue_title = f"Agentic CI Block: Obsolete Component {part_number}"
+                issue_body = (
+                    f"**Agentic Engineering AI** detected an obsolete component in the BOM.\\n\\n"
+                    f"- **Part Number:** {part_number}\\n"
+                    f"- **Manufacturer:** {manufacturer}\\n"
+                    f"- **Status:** OBSOLETE\\n\\n"
+                    f"**Recommended Action:** The supply chain engine suggests replacing this with {part_number}TR or seeking an active alternative on DigiKey."
+                )
+                
+                # We need an author_id, for the "Agent", we'll just insert NULL or a known ID.
+                # Assuming the first user is the admin or we leave it NULL.
+                cur.execute("""
+                    INSERT INTO issues (repository_id, number, title, body, state, is_pull_request)
+                    VALUES (%s, (SELECT COALESCE(MAX(number), 0) + 1 FROM issues WHERE repository_id = %s), %s, %s, 'open', true)
+                """, (repository_id, repository_id, issue_title, issue_body))
+                
+            conn.commit()
+            cur.close()
+            conn.close()
+            
+            return {
+                "status": "failed",
+                "message": "CI/CD blocked. Obsolete components found. Automated PR generated.",
+                "obsolete_parts": [p[1] for p in obsolete_parts]
+            }
+            
+        cur.close()
+        conn.close()
+        
+        return {
+            "status": "success",
+            "message": "CI/CD passed. All components are active and validated."
+        }
+        
+    except Exception as e:
+        import logging
+        logging.error(f"Failed to run CI/CD pipeline for repo {repository_id}: {e}")
+        return {
+            "status": "error",
+            "message": str(e)
+        }

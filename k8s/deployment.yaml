@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nodelab-api
+  labels:
+    app: nodelab-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nodelab-api
+  template:
+    metadata:
+      labels:
+        app: nodelab-api
+    spec:
+      containers:
+      - name: api
+        image: ghcr.io/nodelab-org/nodelab-api:latest
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - secretRef:
+            name: nodelab-secrets
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nodelab-engineering-worker
+  labels:
+    app: nodelab-engineering-worker
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: nodelab-engineering-worker
+  template:
+    metadata:
+      labels:
+        app: nodelab-engineering-worker
+    spec:
+      containers:
+      - name: worker
+        image: ghcr.io/nodelab-org/nodelab-engineering:latest
+        command: ["celery", "-A", "worker.celery_app", "worker", "--loglevel=info"]
+        envFrom:
+        - secretRef:
+            name: nodelab-secrets
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nodelab-web
+  labels:
+    app: nodelab-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nodelab-web
+  template:
+    metadata:
+      labels:
+        app: nodelab-web
+    spec:
+      containers:
+      - name: web
+        image: ghcr.io/nodelab-org/nodelab-web:latest
+        ports:
+        - containerPort: 3000
+        envFrom:
+        - configMapRef:
+            name: nodelab-config

@@ -36,6 +36,9 @@ func SetupRoutes(queries *db.Queries, bus events.EventBus) *chi.Mux {
 		// BOM routes
 		bomHandler := &BOMHandler{Queries: queries, Bus: bus}
 		r.Post("/projects/{id}/bom/enrich", bomHandler.EnrichBOM)
+		// Copilot routes
+		copilotHandler := &CopilotHandler{Queries: queries, Bus: bus}
+		r.Post("/copilot/ask", copilotHandler.AskCopilot)
 	})
 
 	return r

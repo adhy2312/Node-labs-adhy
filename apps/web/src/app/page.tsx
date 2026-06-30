@@ -1,167 +1,136 @@
-"use client";
+import { Book, Cpu, Activity, Plus, ExternalLink, GitMerge, FileCode, CheckCircle2, XCircle } from "lucide-react";
+import { CopilotChat } from "@/components/ui/CopilotChat";
 
-import { Activity, GitCommit, ChevronRight, Cpu, CheckCircle2, XCircle, AlertCircle, Box, Clock } from "lucide-react";
-
-export default function ProfessionalDashboard() {
+export default function DashboardPage() {
   return (
-    <div className="w-full flex flex-col gap-10">
+    <div className="flex w-full gap-8 h-full max-w-[1400px] mx-auto">
       
-      {/* -------------------------------------------------------------------
-          HEADER: Clean, crisp, high-contrast
-      ------------------------------------------------------------------- */}
-      <div className="flex justify-between items-end">
+      {/* ----------------------------------------------------- */}
+      {/* LEFT PANE: Repositories & Teams */}
+      {/* ----------------------------------------------------- */}
+      <div className="w-[300px] flex-shrink-0 flex flex-col gap-6">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-[#fafafa]">Overview</h1>
+          <div className="flex justify-between items-center mb-3">
+            <h2 className="text-[13px] font-semibold text-[#fafafa]">Top Repositories</h2>
+            <button className="bg-[#18181b] hover:bg-[#27272a] border border-[#27272a] text-[#fafafa] rounded-md px-2 py-1 flex items-center gap-1 text-xs transition-colors">
+              <Plus size={12} /> New
+            </button>
+          </div>
+          <div className="flex flex-col">
+            <div className="group flex items-center gap-2 py-2 cursor-pointer hover:bg-[#18181b] rounded-md px-2 -mx-2 transition-colors">
+              <div className="w-5 h-5 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+                <Cpu size={12} className="text-blue-500" />
+              </div>
+              <span className="text-[13px] font-medium flex-1">nodelab-org/flight-controller-v2</span>
+            </div>
+            <div className="group flex items-center gap-2 py-2 cursor-pointer hover:bg-[#18181b] rounded-md px-2 -mx-2 transition-colors">
+              <div className="w-5 h-5 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                <Cpu size={12} className="text-emerald-500" />
+              </div>
+              <span className="text-[13px] font-medium flex-1">nodelab-org/motor-driver</span>
+            </div>
+          </div>
         </div>
-        <div className="flex gap-3">
-          <button className="bg-[#18181b] border border-[#27272a] hover:border-[#3f3f46] text-[#fafafa] px-4 py-2 rounded-md text-[13px] font-medium transition-all">
-            Import Repository
-          </button>
-          <button className="bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] px-4 py-2 rounded-md text-[13px] font-medium transition-all shadow-sm">
-            New Project
-          </button>
+
+        <div className="pt-4 border-t border-[#27272a]">
+          <h2 className="text-[13px] font-semibold text-[#fafafa] mb-3">Recent Teams</h2>
+          <div className="text-[13px] text-[#a1a1aa]">
+             No teams found.
+          </div>
         </div>
       </div>
 
-      {/* -------------------------------------------------------------------
-          HARDWARE PROJECTS LIST: Minimalist tables, zero gradients
-      ------------------------------------------------------------------- */}
-      <div className="flex flex-col gap-4">
-        
-        {/* Search / Filter Bar */}
-        <div className="flex items-center justify-between border-b border-[#27272a] pb-4">
-           <input 
-             type="text" 
-             placeholder="Search projects..." 
-             className="bg-transparent border-none text-[14px] text-[#fafafa] focus:outline-none w-[300px] placeholder-[#52525b]"
-           />
-           <div className="text-[13px] font-medium text-[#a1a1aa] flex gap-4">
-             <span className="hover:text-[#fafafa] cursor-pointer">Active</span>
-             <span className="hover:text-[#fafafa] cursor-pointer">Archived</span>
-           </div>
+      {/* ----------------------------------------------------- */}
+      {/* CENTER PANE: Activity Feed */}
+      {/* ----------------------------------------------------- */}
+      <div className="flex-1 flex flex-col gap-6 max-w-[800px]">
+        {/* Post Input */}
+        <div className="bg-[#0f0f11] border border-[#27272a] rounded-xl p-4 shadow-sm">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-[#27272a] flex items-center justify-center text-xs font-semibold text-[#fafafa]">AD</div>
+            <input 
+              type="text" 
+              placeholder="Share an engineering update, or type @ to link a repository..."
+              className="flex-1 bg-transparent border-none text-[14px] text-[#fafafa] focus:outline-none placeholder:text-[#52525b]"
+            />
+          </div>
         </div>
 
-        {/* Project Item: Success */}
-        <div className="group flex items-center justify-between py-5 border-b border-[#27272a]/50 hover:bg-[#18181b]/50 -mx-4 px-4 rounded-lg transition-colors cursor-pointer">
-          <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-full border border-[#27272a] bg-[#09090b] flex items-center justify-center">
-              <Cpu size={18} className="text-[#a1a1aa]" />
-            </div>
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-[15px] text-[#fafafa]">FlightController-v2</span>
-                <span className="px-2 py-0.5 rounded-full border border-[#27272a] bg-[#18181b] text-[11px] font-mono text-[#a1a1aa]">production</span>
-              </div>
-              <span className="text-[13px] text-[#71717a] flex items-center gap-2">
-                nodelab-org/flight-controller-v2 <span className="w-1 h-1 rounded-full bg-[#3f3f46]"></span> 2d ago
-              </span>
-            </div>
-          </div>
+        {/* Feed */}
+        <div className="flex flex-col gap-4">
+          <h2 className="text-[14px] font-semibold text-[#fafafa] mb-2 mt-4">Home</h2>
           
-          <div className="flex items-center gap-8 text-[13px]">
-             <div className="flex flex-col items-end gap-1">
-               <span className="text-[#71717a]">CI/CD Pipeline</span>
-               <div className="flex items-center gap-1.5 text-[#10b981]">
-                 <CheckCircle2 size={14} /> <span className="font-medium">Passed</span>
-               </div>
-             </div>
-             <div className="flex flex-col items-end gap-1">
-               <span className="text-[#71717a]">BOM Status</span>
-               <span className="text-[#fafafa] font-medium">Ready</span>
-             </div>
-             <ChevronRight size={16} className="text-[#3f3f46] group-hover:text-[#a1a1aa] transition-colors" />
-          </div>
-        </div>
-
-        {/* Project Item: Failing */}
-        <div className="group flex items-center justify-between py-5 border-b border-[#27272a]/50 hover:bg-[#18181b]/50 -mx-4 px-4 rounded-lg transition-colors cursor-pointer">
-          <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-full border border-[#27272a] bg-[#09090b] flex items-center justify-center">
-              <Cpu size={18} className="text-[#a1a1aa]" />
+          <div className="bg-[#0f0f11] border border-[#27272a] rounded-xl p-5 shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-6 h-6 rounded-full bg-[#27272a] flex items-center justify-center text-[10px] font-semibold">AD</div>
+              <p className="text-[13px] text-[#a1a1aa]"><span className="font-semibold text-[#fafafa]">Adhit</span> pushed to <span className="font-semibold text-[#fafafa]">main</span> in <span className="font-semibold text-[#fafafa]">FlightController-v2</span></p>
+              <span className="text-xs text-[#52525b] ml-auto">2h ago</span>
             </div>
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-[15px] text-[#fafafa]">MotorDriver-BLDC</span>
-                <span className="px-2 py-0.5 rounded-full border border-[#27272a] bg-[#18181b] text-[11px] font-mono text-[#a1a1aa]">staging</span>
+            
+            <div className="ml-9 border border-[#27272a] rounded-lg p-4 bg-[#09090b]">
+              <div className="flex items-center gap-2 mb-2">
+                <GitMerge size={14} className="text-blue-400" />
+                <span className="text-[13px] font-mono text-[#a1a1aa]">7a89b4c</span>
+                <span className="text-[13px] font-medium text-[#fafafa]">Fix polygon pour thermal clearance</span>
               </div>
-              <span className="text-[13px] text-[#71717a] flex items-center gap-2">
-                nodelab-org/motor-driver <span className="w-1 h-1 rounded-full bg-[#3f3f46]"></span> 4h ago
-              </span>
+              <div className="flex items-center gap-4 mt-3">
+                 <div className="flex items-center gap-1.5 text-emerald-500 text-xs font-medium">
+                   <CheckCircle2 size={12} /> Passed ERC
+                 </div>
+                 <div className="flex items-center gap-1.5 text-emerald-500 text-xs font-medium">
+                   <CheckCircle2 size={12} /> Passed DRC
+                 </div>
+              </div>
             </div>
           </div>
-          
-          <div className="flex items-center gap-8 text-[13px]">
-             <div className="flex flex-col items-end gap-1">
-               <span className="text-[#71717a]">CI/CD Pipeline</span>
-               <div className="flex items-center gap-1.5 text-[#ef4444]">
-                 <XCircle size={14} /> <span className="font-medium">DRC Failed</span>
-               </div>
-             </div>
-             <div className="flex flex-col items-end gap-1">
-               <span className="text-[#71717a]">BOM Status</span>
-               <span className="text-[#f59e0b] font-medium flex items-center gap-1">
-                 <AlertCircle size={12}/> Shortage
-               </span>
-             </div>
-             <ChevronRight size={16} className="text-[#3f3f46] group-hover:text-[#a1a1aa] transition-colors" />
-          </div>
-        </div>
 
+          <div className="bg-[#0f0f11] border border-[#27272a] rounded-xl p-5 shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-[10px]"><Activity size={12}/></div>
+              <p className="text-[13px] text-[#a1a1aa]"><span className="font-semibold text-[#fafafa]">NodeLab Supply Chain</span> analyzed BOM for <span className="font-semibold text-[#fafafa]">MotorDriver</span></p>
+              <span className="text-xs text-[#52525b] ml-auto">5h ago</span>
+            </div>
+            
+            <div className="ml-9 border border-[#27272a] rounded-lg p-4 bg-[#09090b]">
+              <div className="flex items-start gap-4">
+                 <div className="flex items-center gap-1.5 text-red-400 text-xs font-medium mt-1">
+                   <XCircle size={14} /> Critical
+                 </div>
+                 <div>
+                   <p className="text-[13px] font-medium text-[#fafafa] mb-1">STM32G474RET6 is obsolete (DigiKey)</p>
+                   <p className="text-xs text-[#a1a1aa]">The primary microcontroller lifecycle status changed to OBSOLETE. 0 units in stock. Recommend switching to STM32G474RET6TR.</p>
+                 </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
 
-      {/* -------------------------------------------------------------------
-          ACTIVITY FEED: Clean, text-focused, monochromatic
-      ------------------------------------------------------------------- */}
-      <div className="mt-8">
-        <h2 className="text-[15px] font-semibold text-[#fafafa] mb-6">Recent Activity</h2>
+      {/* ----------------------------------------------------- */}
+      {/* RIGHT PANE: Explore & Tools */}
+      {/* ----------------------------------------------------- */}
+      <div className="w-[300px] flex-shrink-0 flex flex-col gap-6">
         
-        <div className="border border-[#27272a] rounded-lg overflow-hidden bg-[#09090b]">
-           
-           <div className="p-4 border-b border-[#27272a] flex gap-4 items-start bg-[#18181b]/30">
-              <div className="w-8 h-8 rounded-full border border-[#27272a] bg-[#18181b] flex items-center justify-center flex-shrink-0 mt-0.5">
-                <GitCommit size={14} className="text-[#a1a1aa]" />
-              </div>
-              <div className="flex flex-col gap-1 w-full">
-                <div className="flex justify-between items-start text-[13px]">
-                  <p className="text-[#a1a1aa]">
-                    <span className="font-medium text-[#fafafa]">adhit</span> pushed to <span className="font-mono text-[#fafafa]">main</span> in <span className="font-medium text-[#fafafa]">FlightController-v2</span>
-                  </p>
-                  <span className="text-[#71717a]">2h ago</span>
-                </div>
-                <div className="bg-[#09090b] border border-[#27272a] rounded-md p-3 mt-2 text-[13px]">
-                   <p className="text-[#fafafa] font-mono text-[12px] mb-2">7a89b4c: Fix polygon pour thermal clearance</p>
-                   <div className="flex items-center gap-4 text-[#71717a]">
-                     <span className="flex items-center gap-1"><CheckCircle2 size={12} className="text-[#10b981]"/> Passed ERC</span>
-                     <span className="flex items-center gap-1"><CheckCircle2 size={12} className="text-[#10b981]"/> Passed DRC</span>
-                   </div>
-                </div>
-              </div>
-           </div>
+        <CopilotChat />
 
-           <div className="p-4 flex gap-4 items-start bg-[#18181b]/30">
-              <div className="w-8 h-8 rounded-full border border-[#27272a] bg-[#18181b] flex items-center justify-center flex-shrink-0 mt-0.5">
-                <Box size={14} className="text-[#a1a1aa]" />
-              </div>
-              <div className="flex flex-col gap-1 w-full">
-                <div className="flex justify-between items-start text-[13px]">
-                  <p className="text-[#a1a1aa]">
-                    <span className="font-medium text-[#fafafa]">Octopart Integration</span> analyzed the BOM for <span className="font-medium text-[#fafafa]">MotorDriver-BLDC</span>
-                  </p>
-                  <span className="text-[#71717a]">5h ago</span>
-                </div>
-                <div className="bg-[#09090b] border border-[#27272a] border-l-[3px] border-l-[#f59e0b] rounded-md p-3 mt-2 text-[13px]">
-                   <p className="text-[#fafafa] font-medium mb-1">Warning: Supply Chain Risk Detected</p>
-                   <p className="text-[#a1a1aa] mb-2">Component <span className="font-mono text-[#fafafa]">STM32G474RET6</span> is nearing End-Of-Life (EOL). Lead times have increased to 52 weeks.</p>
-                   <button className="text-[12px] font-medium text-[#fafafa] bg-[#27272a] hover:bg-[#3f3f46] px-3 py-1.5 rounded transition-colors">
-                     View Alternatives
-                   </button>
-                </div>
-              </div>
-           </div>
-
+        <div>
+          <h2 className="text-[13px] font-semibold text-[#fafafa] mb-3">Explore NodeLab</h2>
+          <ul className="flex flex-col gap-2">
+            <li className="flex items-center gap-2 text-[13px] text-[#a1a1aa] hover:text-[#fafafa] cursor-pointer transition-colors">
+              <FileCode size={14} /> API Documentation
+            </li>
+            <li className="flex items-center gap-2 text-[13px] text-[#a1a1aa] hover:text-[#fafafa] cursor-pointer transition-colors">
+              <Book size={14} /> Open Source Hardware
+            </li>
+            <li className="flex items-center gap-2 text-[13px] text-[#a1a1aa] hover:text-[#fafafa] cursor-pointer transition-colors">
+              <ExternalLink size={14} /> Download Desktop App
+            </li>
+          </ul>
         </div>
+        
       </div>
-
+      
     </div>
   );
 }

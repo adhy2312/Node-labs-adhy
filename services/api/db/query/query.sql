@@ -44,6 +44,7 @@ INSERT INTO repositories (
 -- name: FollowUser :exec
 INSERT INTO followers (
     follower_id, following_id
+) VALUES (
     $1, $2
 );
 
