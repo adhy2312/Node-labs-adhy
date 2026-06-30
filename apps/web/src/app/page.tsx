@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Book, Cpu, Activity, Plus, ExternalLink, GitMerge, FileCode, CheckCircle2, XCircle, X, Loader2 } from "lucide-react";
 import { CopilotChat } from "@/components/ui/CopilotChat";
+import Link from "next/link";
 
 type Repository = {
   id: string;
@@ -108,14 +109,19 @@ export default function DashboardPage() {
               </button>
             </div>
             <div className="flex flex-col">
-              {repos.map(repo => (
-                <div key={repo.id} className="group flex items-center gap-2 py-2 cursor-pointer hover:bg-[#18181b] rounded-md px-2 -mx-2 transition-colors">
-                  <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${repo.is_private ? 'bg-orange-500/10 border-orange-500/20 text-orange-500' : 'bg-blue-500/10 border-blue-500/20 text-blue-500'}`}>
-                    <Cpu size={12} />
-                  </div>
-                  <span className="text-[13px] font-medium flex-1 truncate">{repo.name}</span>
-                </div>
-              ))}
+              {repos.map(repo => {
+                const [orgName, repoName] = repo.name.split('/');
+                return (
+                  <Link href={`/${orgName}/${repoName}`} key={repo.id}>
+                    <div className="group flex items-center gap-2 py-2 cursor-pointer hover:bg-[#18181b] rounded-md px-2 -mx-2 transition-colors">
+                      <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${repo.is_private ? 'bg-orange-500/10 border-orange-500/20 text-orange-500' : 'bg-blue-500/10 border-blue-500/20 text-blue-500'}`}>
+                        <Cpu size={12} />
+                      </div>
+                      <span className="text-[13px] font-medium flex-1 truncate">{repo.name}</span>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </div>
 
