@@ -79,3 +79,12 @@ FROM circuits circ
 JOIN repositories r ON circ.repository_id = r.id
 JOIN components c ON c.repository_id = r.id
 WHERE circ.id = $1;
+
+-- name: UpdateComponentSupplyChain :exec
+UPDATE components
+SET
+    lifecycle_status = $2,
+    stock_quantity = $3,
+    unit_price = $4,
+    updated_at = CURRENT_TIMESTAMP
+WHERE id = $1;

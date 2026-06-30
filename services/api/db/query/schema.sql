@@ -349,7 +349,11 @@ CREATE TABLE components (
     description TEXT,
     footprint VARCHAR(255),
     datasheet_url VARCHAR(1024),
+    lifecycle_status VARCHAR(50) DEFAULT 'UNKNOWN',
+    stock_quantity INTEGER DEFAULT 0,
+    unit_price NUMERIC(10, 4),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (repository_id, part_number)
 );
 
