@@ -1,10 +1,12 @@
 "use client";
 
-import { File, Folder, GitCommit, FileCode2, History, ChevronRight, HardDrive, Cpu, Activity, Link as LinkIcon, Download } from "lucide-react";
-import Link from "next/link";
+import { use } from "react";
+import { File, Folder, GitCommit, FileCode2, History, ChevronRight, HardDrive, Cpu, Activity, Link as LinkIcon, Download, Star, Eye } from "lucide-react";
 
-export default function RepositoryPage({ params }: { params: { org: string; repo: string } }) {
+export default function RepositoryPage({ params }: { params: Promise<{ org: string; repo: string }> }) {
   
+  const unwrappedParams = use(params);
+
   // Mock file tree data
   const files = [
     { name: ".github", type: "folder", message: "Update CI/CD for KiCad 7", time: "2 months ago" },
@@ -41,7 +43,7 @@ export default function RepositoryPage({ params }: { params: { org: string; repo
               <History size={14} /> History
             </button>
             <button className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-md px-4 py-1.5 text-[13px] font-medium transition-colors shadow-sm">
-              <CodeIcon size={14} /> Code
+              <CodeIcon width={14} height={14} /> Code
             </button>
           </div>
         </div>
@@ -89,7 +91,7 @@ export default function RepositoryPage({ params }: { params: { org: string; repo
             <h2 className="text-[14px] font-semibold text-[#fafafa]">README.md</h2>
           </div>
           <div className="p-8 prose prose-invert max-w-none">
-            <h1 className="text-3xl font-bold text-[#fafafa] mb-6">{params.repo}</h1>
+            <h1 className="text-3xl font-bold text-[#fafafa] mb-6">{unwrappedParams.repo}</h1>
             <p className="text-[#a1a1aa] text-[15px] leading-relaxed mb-6">
               This repository contains the KiCad schematic and PCB layout for the open-source hardware project. 
               Built with precision and optimized for thermal dissipation, the board operates seamlessly in high-stress environments.
@@ -104,7 +106,7 @@ export default function RepositoryPage({ params }: { params: { org: string; repo
             
             <h2 className="text-xl font-semibold text-[#fafafa] mt-8 mb-4 border-b border-[#27272a] pb-2">Getting Started</h2>
             <div className="bg-[#09090b] border border-[#27272a] rounded-md p-4 mt-4 font-mono text-[13px] text-blue-400">
-              git clone https://nodelab.org/{params.org}/{params.repo}.git
+              git clone https://nodelab.org/{unwrappedParams.org}/{unwrappedParams.repo}.git
             </div>
           </div>
         </div>
@@ -189,13 +191,11 @@ export default function RepositoryPage({ params }: { params: { org: string; repo
   );
 }
 
-function CodeIcon(props: any) {
+function CodeIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}
       xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

@@ -34,7 +34,7 @@ export default function DashboardPage() {
           setRepos(data);
         }
       })
-      .catch(err => console.log("Go API offline, using fallback state."));
+      .catch(() => console.log("Go API offline, using fallback state."));
   }, []);
 
   const handleCreateRepo = async (e: React.FormEvent) => {
@@ -73,7 +73,7 @@ export default function DashboardPage() {
         setRepoName("");
         setRepoDesc("");
       }
-    } catch (e) {
+    } catch {
       // Fallback
       const mockRepo = {
         id: Math.random().toString(),

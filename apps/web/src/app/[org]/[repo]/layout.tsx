@@ -1,5 +1,6 @@
 "use client";
 
+import { use } from "react";
 import { Code, CircleDot, GitPullRequest, Settings, Eye, GitFork, Star, Activity } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -9,9 +10,10 @@ export default function RepositoryLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: { org: string; repo: string };
+  params: Promise<{ org: string; repo: string }>;
 }) {
   const pathname = usePathname();
+  const unwrappedParams = use(params);
 
   return (
     <div className="flex flex-col w-full h-full">
@@ -20,12 +22,12 @@ export default function RepositoryLayout({
         
         <div className="flex justify-between items-center mb-4 max-w-[1400px] mx-auto">
           <div className="flex items-center gap-2">
-            <Link href={`/${params.org}`} className="text-[20px] text-blue-500 hover:underline">
-              {params.org}
+            <Link href={`/${unwrappedParams.org}`} className="text-[20px] text-blue-500 hover:underline">
+              {unwrappedParams.org}
             </Link>
             <span className="text-[#52525b] text-[20px]">/</span>
-            <Link href={`/${params.org}/${params.repo}`} className="text-[20px] font-semibold text-blue-500 hover:underline">
-              {params.repo}
+            <Link href={`/${unwrappedParams.org}/${unwrappedParams.repo}`} className="text-[20px] font-semibold text-blue-500 hover:underline">
+              {unwrappedParams.repo}
             </Link>
             <span className="ml-2 px-2 py-0.5 rounded-full border border-[#27272a] text-[#a1a1aa] text-[12px] font-medium">
               Public
@@ -56,8 +58,8 @@ export default function RepositoryLayout({
 
         {/* TABS */}
         <div className="flex gap-2 max-w-[1400px] mx-auto">
-          <Link href={`/${params.org}/${params.repo}`}>
-            <div className={`flex items-center gap-2 px-3 py-2 border-b-2 text-[14px] transition-colors ${pathname === `/${params.org}/${params.repo}` ? 'border-orange-500 text-[#fafafa] font-medium' : 'border-transparent text-[#a1a1aa] hover:text-[#fafafa]'}`}>
+          <Link href={`/${unwrappedParams.org}/${unwrappedParams.repo}`}>
+            <div className={`flex items-center gap-2 px-3 py-2 border-b-2 text-[14px] transition-colors ${pathname === `/${unwrappedParams.org}/${unwrappedParams.repo}` ? 'border-orange-500 text-[#fafafa] font-medium' : 'border-transparent text-[#a1a1aa] hover:text-[#fafafa]'}`}>
               <Code size={16} /> Code
             </div>
           </Link>
